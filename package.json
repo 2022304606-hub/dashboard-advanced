@@ -1,0 +1,14 @@
+{
+  "name": "hufs-data-admin-dashboard",
+  "version": "2.0.0",
+  "description": "융합 데이터 행정 시스템 고도화 프로젝트",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "body-parser": "^1.20.2",
+    "nodemailer": "^6.9.13"
+  }
+}

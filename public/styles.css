@@ -1,0 +1,192 @@
+/* [전산 고도화 디자인 규격] 화면 전체를 빈틈없이 채우는 고밀도 프리미엄 차콜 테마 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: #0f172a; /* 프리미엄 딥 슬레이트 차콜 */
+    color: #f8fafc;
+    font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    padding: 10px;
+}
+
+/* 모니터 크기에 맞춰 유연하게 확장되되 16:9의 꽉 찬 균형을 유지하는 마스터 컨테이너 */
+.screen-169-container {
+    width: 100%;
+    height: 100%;
+    min-height: calc(100vh - 20px);
+    background-color: #070a13; /* 더 깊은 베이스 블랙 차콜 */
+    padding: 12px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: inset 0 0 40px rgba(0,0,0,0.5);
+}
+
+/* 상단 마스터 헤더 컴팩트 최적화 */
+.main-header {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    padding: 10px 20px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 55px;
+}
+
+.profile-area { display: flex; align-items: center; gap: 10px; }
+.avatar {
+    width: 34px; height: 34px; background: #10b981; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: bold; color: #0f172a;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+}
+.user-info h1 { font-size: 13px; font-weight: bold; letter-spacing: -0.5px; }
+.user-info p { color: #94a3b8; font-size: 10px; margin-top: 1px; }
+
+.header-status-grid { display: flex; gap: 8px; }
+.status-card { background: #0f172a; padding: 4px 12px; border-radius: 4px; border: 1px solid #334155; text-align: center; min-width: 90px; }
+.status-card span { display: block; font-size: 8px; color: #94a3b8; margin-bottom: 1px; }
+.status-card strong { font-size: 12px; font-weight: 700; }
+
+.header-right { display: flex; align-items: center; gap: 12px; font-size: 11px; color: #94a3b8; }
+.btn-google-login {
+    background: #ffffff; color: #1e293b; border: none; font-weight: bold;
+    padding: 5px 12px; border-radius: 4px; cursor: pointer; font-size: 10px;
+    transition: all 0.2s;
+}
+.btn-google-login:hover { background: #e2e8f0; transform: translateY(-1px); }
+
+/* 빈틈없이 화면을 꽉 채우는 3열 대칭 그리드 엔진 */
+.dashboard-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    height: calc(100% - 65px);
+}
+
+.grid-column { display: flex; flex-direction: column; gap: 10px; overflow: hidden; height: 100%; }
+
+/* 프리미엄 대시보드 카드 스펙 */
+.card {
+    background-color: #111827; /* 꽉 찬 밀도감을 주는 딥 블랙 차콜 */
+    border: 1px solid #1f2937;
+    border-radius: 6px;
+    padding: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+.card h2 {
+    font-size: 11px; font-weight: bold; color: #94a3b8;
+    margin-bottom: 8px; padding-bottom: 5px; border-bottom: 1px solid #1f2937;
+    text-transform: uppercase; letter-spacing: 0.5px;
+}
+
+/* 카드별 정확한 내부 가중치 스케일링 */
+.admin-control-card { flex: 1.3; }
+.analytics-card { flex: 1.3; }
+.currency-card { flex: 0.4; }
+
+.sns-chat-card { flex: 1.3; }
+.gantt-card { flex: 1.3; }
+.stock-card { flex: 0.4; }
+
+.postit-card { flex: 1.3; }
+.mailer-card { flex: 1.3; }
+.invoice-card { flex: 0.4; }
+
+/* 내부 컴포넌트 여백 최소화 및 풀-스트레치(Full-Stretch) 제어 */
+.admin-ui-body { display: flex; flex-direction: column; gap: 6px; height: 100%; }
+.role-selector-row { display: flex; align-items: center; justify-content: space-between; font-size: 10px; background: #1f2937; padding: 4px 8px; border-radius: 4px;}
+.role-selector-row select { background: #0f172a; color: white; border: 1px solid #334155; padding: 2px 6px; border-radius: 3px; font-size: 10px;}
+.work-share-box { display: flex; gap: 6px; flex: 1; }
+.role-block { flex: 1; display: flex; flex-direction: column; gap: 3px;}
+.role-block h5 { font-size: 9px; color: #10b981; font-weight: bold;}
+.role-block textarea { flex: 1; background: #070a13; border: 1px solid #1f2937; color: #e2e8f0; resize: none; padding: 6px; font-size: 10px; border-radius: 4px; line-height: 1.4;}
+
+.analytics-tabs-wrapper { display: flex; flex-direction: column; height: 100%; }
+.tabs-bar { display: flex; gap: 3px; margin-bottom: 6px;}
+.tab-btn { flex: 1; background: #1f2937; color: #94a3b8; border: 1px solid #374151; padding: 4px 0; font-size: 10px; cursor: pointer; border-radius: 3px; transition: all 0.15s;}
+.tab-btn:hover { background: #374151; color: white; }
+.tab-btn.active { background: #10b981; color: #0f172a; font-weight: bold; border-color: #10b981;}
+.tab-content-panel { flex: 1; background: #070a13; border: 1px solid #1f2937; padding: 8px; border-radius: 4px; font-size: 10px; overflow-y: auto; line-height: 1.5; color: #cbd5e1;}
+
+.currency-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; height: 100%; }
+.c-item { background: #070a13; border: 1px solid #1f2937; padding: 6px; border-radius: 4px; display: flex; flex-direction: column; justify-content: center; align-items: center;}
+.c-item span { font-size: 8px; color: #94a3b8; margin-bottom: 2px;}
+.c-item strong { font-size: 12px; color: #f8fafc; }
+
+.chat-wrapper-box { display: flex; flex-direction: column; height: 100%; }
+.chat-display-area { flex: 1; background: #070a13; border: 1px solid #1f2937; border-radius: 4px; padding: 8px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.chat-msg-line { font-size: 10px; background: #111827; padding: 4px 6px; border-radius: 4px; border-left: 2px solid #3b82f6; }
+.chat-msg-line strong { color: #10b981; }
+.chat-input-row { display: flex; gap: 4px; margin-top: 6px; }
+.chat-input-row input { flex: 1; background: #070a13; border: 1px solid #1f2937; color: white; padding: 5px 8px; border-radius: 4px; font-size: 10px;}
+.chat-input-row button { background: #10b981; color: #0f172a; border: none; font-weight: bold; padding: 0 12px; border-radius: 4px; cursor: pointer; font-size: 10px;}
+
+.chart-container { flex: 1; position: relative; width: 100%; height: 100%; min-height: 80px; }
+
+.stock-progress-group { display: flex; flex-direction: column; gap: 6px; height: 100%; justify-content: center; }
+.s-row { display: flex; align-items: center; justify-content: space-between; font-size: 10px;}
+.p-bg { background: #070a13; height: 14px; border-radius: 3px; overflow: hidden; width: 65%; border: 1px solid #1f2937; }
+.p-bar { height: 100%; color: #0f172a; font-size: 9px; font-weight: bold; text-align: right; padding-right: 4px; line-height: 12px;}
+
+.postit-system-body { display: flex; flex-direction: column; height: 100%; gap: 6px; }
+.postit-creator-bar { display: flex; gap: 4px; }
+.postit-creator-bar input { flex: 1; background: #070a13; border: 1px solid #1f2937; color: white; padding: 4px 6px; font-size: 10px; border-radius: 4px;}
+.postit-creator-bar select { background: #0f172a; color: white; border: 1px solid #1f2937; font-size: 10px; border-radius: 4px; padding: 0 4px;}
+.postit-creator-bar button { background: #10b981; color: #0f172a; border: none; padding: 0 10px; font-size: 10px; font-weight: bold; border-radius: 4px; cursor: pointer;}
+.postit-render-matrix { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; overflow-y: auto; padding-right: 2px;}
+.postit-item { padding: 6px; border-radius: 4px; color: #0f172a; font-size: 10px; font-weight: 600; box-shadow: 0 2px 4px rgba(0,0,0,0.15); display: flex; justify-content: space-between; align-items: flex-start; animation: fadeIn 0.2s ease-in-out; min-height: 45px;}
+.postit-del { cursor: pointer; font-weight: bold; color: #dc2626; font-size: 9px; margin-left: 4px; padding: 0 2px;}
+
+.mailer-ui-box { display: flex; flex-direction: column; gap: 5px; height: 100%; }
+.input-set-row { display: flex; flex-direction: column; gap: 2px; }
+.input-set-row label { font-size: 9px; color: #94a3b8; font-weight: bold;}
+.input-set-row input { background: #070a13; border: 1px solid #1f2937; color: white; padding: 4px 6px; font-size: 10px; border-radius: 4px;}
+.input-set-row textarea { background: #070a13; border: 1px solid #1f2937; color: #10b981; font-family: monospace; font-size: 9px; resize: none; height: 50px; padding: 6px; border-radius: 4px; line-height: 1.4;}
+.btn-mail-dispatch { background: #fbbf24; color: #0f172a; border: none; font-weight: bold; padding: 6px; border-radius: 4px; font-size: 10px; cursor: pointer; width: 100%; margin-top: auto; transition: background 0.15s;}
+.btn-mail-dispatch:hover { background: #f59e0b; }
+
+.invoice-split { display: grid; grid-template-columns: 1fr 1.4fr; gap: 6px; height: 100%; }
+.inv-uploader { border: 2px dashed #374151; background: #070a13; border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; text-align: center; padding: 4px; transition: border 0.15s;}
+.inv-uploader:hover { border-color: #10b981; }
+.inv-uploader p { font-size: 8px; color: #94a3b8; max-width: 95%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.btn-fake-trigger { font-size: 9px; color: #10b981; font-weight: bold; margin-top: 4px; background: #111827; padding: 2px 6px; border-radius: 3px; border: 1px solid #1f2937;}
+.inv-result-panel { background: #070a13; border: 1px solid #1f2937; border-radius: 4px; padding: 6px; overflow-y: auto; font-size: 9px; line-height: 1.4;}
+
+/* 색상 및 공통 유틸리티 */
+.font-mint { color: #10b981; }
+.font-red { color: #f43f5e; }
+.font-bold { font-weight: bold; }
+.bg-blue { background-color: #2563eb !important; }
+.bg-mint { background-color: #10b981 !important; color: #0f172a !important; }
+.badge-mix { background: #4f46e5; color: white; padding: 1px 4px; border-radius: 3px; font-size: 8px; margin-left: 5px; vertical-align: middle; }
+
+/* 모달 및 스피너 스펙 */
+.modal-overlay { position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); display:none; align-items:center; justify-content:center; z-index:999; }
+.modal-window { background:#1e293b; border:1px solid #10b981; width:340px; border-radius:6px; padding:15px; text-align:center; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); }
+.modal-header { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155; padding-bottom:4px; margin-bottom:10px; font-size:11px;}
+.close-btn { background:none; border:none; color:#64748b; cursor:pointer; font-size:14px; }
+.security-notice { background:#0f172a; border-left:3px solid #10b981; padding:8px; border-radius:4px; text-align:left; margin-bottom:10px; font-size:9px; line-height: 1.4;}
+.btn-confirm { background:#10b981; color:#0f172a; border:none; padding:6px 16px; border-radius:4px; cursor:pointer; font-weight:bold; font-size:10px;}
+
+.spinner-loading { text-align: center; padding: 15px 0; }
+.circle-spin { width: 16px; height: 16px; border: 2px solid #334155; border-top: 2px solid #10b981; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 6px auto; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+/* 스크롤바 모던 에디션 */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #070a13; }
+::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #374151; }
